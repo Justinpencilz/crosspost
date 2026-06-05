@@ -1,0 +1,10 @@
+# CrossPost
+__pycache__/
+*.pyc
+*.db
+*.db-wal
+*.db-shm
+.env
+config.local.yaml
+*.log
+.DS_Store

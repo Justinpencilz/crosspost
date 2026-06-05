@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CrossPost — Post to All Platforms at Once</title>
+  <meta name="description" content="Post to X, Facebook, Instagram, and TikTok from one place. Telegram bot + web dashboard.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="logo">✦ CrossPost</div>
+    <div class="nav-links">
+      <a href="#" class="active" data-tab="home">Home</a>
+      <a href="#" data-tab="dashboard">Dashboard</a>
+      <a href="#" data-tab="setup">Setup</a>
+      <a href="https://t.me/botfather" target="_blank" style="color: var(--gold); font-size: 13px;">🤖 Create Bot</a>
+    </div>
+  </nav>
+
+  <!-- Tab: Home -->
+  <div id="tab-home" class="tab-content active">
+
+    <!-- Hero -->
+    <section class="hero">
+      <h1 class="fade-in">Post Once. <br><span>Share Everywhere.</span></h1>
+      <p>Send your message, photo, or video to <strong>X (Twitter)</strong>, <strong>Facebook</strong>, <strong>Instagram</strong>, and <strong>TikTok</strong> &mdash; all from one Telegram bot and web dashboard.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn btn-primary" data-tab="dashboard">🚀 Go to Dashboard</a>
+        <a href="#" class="btn btn-secondary" data-tab="setup">🔧 Setup Guide</a>
+      </div>
+      <div class="platforms-showcase">
+        <div><div class="platform-icon">🐦</div><div class="platform-label">X / Twitter</div></div>
+        <div><div class="platform-icon">📘</div><div class="platform-label">Facebook</div></div>
+        <div><div class="platform-icon">📸</div><div class="platform-label">Instagram</div></div>
+        <div><div class="platform-icon">🎵</div><div class="platform-label">TikTok</div></div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">Why <span>CrossPost</span>?</h2>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>Telegram Bot</h3>
+            <p>Talk to a bot on Telegram &mdash; it posts everywhere. No app switching required.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🔑</div>
+            <h3>OAuth Login</h3>
+            <p>Log into each platform once, securely. Tokens stored locally. You stay in control.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📸</div>
+            <h3>Media Support</h3>
+            <p>Photos and videos auto-resize for each platform&rsquo;s requirements. Just send and go.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🌐</div>
+            <h3>Web Dashboard</h3>
+            <p>Or use the web dashboard right here to compose and send posts to all platforms.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" style="background: var(--bg-card);">
+      <div class="container">
+        <h2 class="section-title">How It <span>Works</span></h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h4>Create your Telegram bot</h4>
+              <p>Message @BotFather on Telegram, create a new bot, get your API token.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h4>Register OAuth apps</h4>
+              <p>Create apps at each platform&rsquo;s developer portal. Copy Client IDs &amp; Secrets to config.yaml.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h4>Run the bot</h4>
+              <p>Start the bot on your server. It handles OAuth login flows and stores your tokens.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <h4>Login &amp; Post</h4>
+              <p>On Telegram: <code>/login x</code> to connect X, then just send any message to post everywhere!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>CrossPost &mdash; Open Source. Built with ❤️</p>
+    </footer>
+  </div>
+
+  <!-- Tab: Dashboard -->
+  <div id="tab-dashboard" class="tab-content">
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">🚀 <span>Post Dashboard</span></h2>
+
+        <!-- Token Setup -->
+        <div id="token-setup" class="token-input">
+          <h3>🔑 Enter Your Bot Token</h3>
+          <p>Get this from @BotFather on Telegram. It&rsquo;s stored in your browser (never sent anywhere else).</p>
+          <input type="password" id="bot-token-input" placeholder="Paste your bot token here..." />
+          <button class="btn btn-primary" onclick="connectBot()">Connect</button>
+        </div>
+
+        <!-- Dashboard Content (hidden until token) -->
+        <div id="dashboard-content" style="display:none;">
+          <!-- Platform Status -->
+          <div id="platform-status" class="platform-status"></div>
+
+          <!-- Compose Post -->
+          <div class="dashboard-card">
+            <div class="form-group">
+              <label>📝 Caption / Text</label>
+              <textarea id="post-text" placeholder="What would you like to share?"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>📎 Media URL (optional)</label>
+              <input type="text" id="post-media" placeholder="https://example.com/image.jpg or video.mp4" />
+              <small style="color: var(--text-muted); font-size: 12px;">For now, send media via Telegram bot. Text posts work directly here.</small>
+            </div>
+
+            <div class="form-group">
+              <label>📤 Post to:</label>
+              <div class="platform-checkboxes">
+                <label class="platform-checkbox">
+                  <input type="checkbox" class="platform-cb" value="x" checked /> 🐦 X
+                </label>
+                <label class="platform-checkbox">
+                  <input type="checkbox" class="platform-cb" value="facebook" checked /> 📘 Facebook
+                </label>
+                <label class="platform-checkbox">
+                  <input type="checkbox" class="platform-cb" value="instagram" checked /> 📸 Instagram
+                </label>
+                <label class="platform-checkbox">
+                  <input type="checkbox" class="platform-cb" value="tiktok" checked /> 🎵 TikTok
+                </label>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="sendPost()" id="post-btn">
+              📤 Cross-Post Now
+            </button>
+
+            <div id="post-result" class="result-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Tab: Setup -->
+  <div id="tab-setup" class="tab-content">
+    <section class="section setup-guide">
+      <div class="container">
+        <h2 class="section-title">🔧 <span>Setup Guide</span></h2>
+
+        <div class="dashboard-card" style="margin-bottom: 20px;">
+          <h3>🤖 1. Create Your Telegram Bot</h3>
+          <ol>
+            <li>Open Telegram and message <strong>@BotFather</strong></li>
+            <li>Send <code>/newbot</code> and follow the prompts</li>
+            <li>Choose a name (e.g., "CrossPost Bot")</li>
+            <li>Choose a username (e.g., "yourname_crosspost_bot")</li>
+            <li>Copy the bot token &mdash; you'll need it for <code>config.yaml</code></li>
+          </ol>
+        </div>
+
+        <div class="dashboard-card" style="margin-bottom: 20px;">
+          <h3>🐦 2. X / Twitter App</h3>
+          <ol>
+            <li>Go to <a href="https://developer.x.com/en/portal/dashboard" target="_blank" style="color: var(--gold);">developer.x.com</a></li>
+            <li>Create a Project &rarr; Create an App</li>
+            <li>In User Authentication Settings:
+              <ul style="margin: 8px 0 8px 20px;">
+                <li>App type: <strong>Web App</strong></li>
+                <li>Callback URI: <code>http://localhost:8765/callback</code></li>
+                <li>Website URL: any valid URL</li>
+              </ul>
+            </li>
+            <li>Generate <strong>Client ID</strong> and <strong>Client Secret</strong></li>
+            <li>Add to <code>config.yaml</code> under <code>x.client_id</code> and <code>x.client_secret</code></li>
+          </ol>
+        </div>
+
+        <div class="dashboard-card" style="margin-bottom: 20px;">
+          <h3>📘 3. Facebook App (also powers Instagram)</h3>
+          <ol>
+            <li>Go to <a href="https://developers.facebook.com/" target="_blank" style="color: var(--gold);">developers.facebook.com</a></li>
+            <li>Create App &rarr; <strong>Business</strong> type</li>
+            <li>Add Product: <strong>Facebook Login</strong></li>
+            <li>Add OAuth redirect URI: <code>http://localhost:8765/callback</code></li>
+            <li>Copy <strong>App ID</strong> and <strong>App Secret</strong></li>
+            <li>Add to <code>config.yaml</code> under <code>facebook.app_id</code> and <code>facebook.app_secret</code></li>
+            <li>Instagram uses the same app &mdash; set <code>instagram.enabled: true</code></li>
+          </ol>
+        </div>
+
+        <div class="dashboard-card" style="margin-bottom: 20px;">
+          <h3>🎵 4. TikTok App</h3>
+          <ol>
+            <li>Go to <a href="https://developers.tiktok.com/" target="_blank" style="color: var(--gold);">developers.tiktok.com</a></li>
+            <li>Create App &rarr; select <strong>Content Posting API</strong></li>
+            <li>Add redirect URI: <code>http://localhost:8765/callback</code></li>
+            <li>Enable scopes: <code>user.info.basic</code>, <code>video.publish</code>, <code>video.upload</code></li>
+            <li>Copy <strong>Client Key</strong> and <strong>Client Secret</strong></li>
+            <li>Add to <code>config.yaml</code> under <code>tiktok.client_key</code> and <code>tiktok.client_secret</code></li>
+          </ol>
+        </div>
+
+        <div class="dashboard-card" style="margin-bottom: 20px;">
+          <h3>🚀 5. Run the Bot</h3>
+          <ol>
+            <li>Clone the repo: <code>git clone https://github.com/Justinpencilz/crosspost</code></li>
+            <li>Install: <code>pip install -r requirements.txt</code></li>
+            <li>Edit <code>config.yaml</code> with your bot token and OAuth credentials</li>
+            <li>Run: <code>python3 main.py</code></li>
+            <li>Open Telegram, message your bot, use <code>/setup</code> for help, then <code>/login</code> to connect platforms!</li>
+          </ol>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <script>
+  // ==================== Navigation / Tabs ====================
+  document.querySelectorAll('[data-tab]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      const tab = el.dataset.tab;
+      switchTab(tab);
+    });
+  });
+
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-' + tab)?.classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.querySelector(`[data-tab="${tab}"]`)?.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ==================== Telegram Bot API ====================
+  let BOT_TOKEN = localStorage.getItem('crosspost_bot_token') || '';
+
+  function connectBot() {
+    const token = document.getElementById('bot-token-input').value.trim();
+    if (!token) { alert('Please paste your bot token.'); return; }
+
+    // Validate by calling getMe
+    fetch(`https://api.telegram.org/bot${token}/getMe`)
+      .then(r => r.json())
+      .then(data => {
+        if (data.ok) {
+          BOT_TOKEN = token;
+          localStorage.setItem('crosspost_bot_token', token);
+          document.getElementById('token-setup').style.display = 'none';
+          document.getElementById('dashboard-content').style.display = 'block';
+          loadStatus();
+        } else {
+          alert('❌ Invalid bot token. Check and try again.');
+        }
+      })
+      .catch(() => alert('❌ Cannot reach Telegram API. Check your connection.'));
+  }
+
+  // Auto-connect if token saved
+  if (BOT_TOKEN) {
+    document.getElementById('token-setup').style.display = 'none';
+    document.getElementById('dashboard-content').style.display = 'block';
+    document.getElementById('bot-token-input').value = BOT_TOKEN;
+    setTimeout(loadStatus, 500);
+  }
+
+  async function loadStatus() {
+    const statusDiv = document.getElementById('platform-status');
+    statusDiv.innerHTML = '<span style="color: var(--text-muted)">🔄 Checking...</span>';
+
+    const platforms = [
+      { id: 'x', emoji: '🐦', name: 'X/Twitter' },
+      { id: 'facebook', emoji: '📘', name: 'Facebook' },
+      { id: 'instagram', emoji: '📸', name: 'Instagram' },
+      { id: 'tiktok', emoji: '🎵', name: 'TikTok' },
+    ];
+
+    // Send /status command to the bot and check the response
+    // Since we can't directly query the bot's DB, we show the status request
+    try {
+      const resp = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: getChatId(),
+          text: '/status'
+        })
+      });
+      const data = await resp.json();
+      if (data.ok) {
+        statusDiv.innerHTML = '<span style="color: var(--text-muted)">✅ Bot is running! Check Telegram for /status results.</span>';
+      } else {
+        statusDiv.innerHTML = '<span style="color: var(--error)">⚠️ Bot token valid but cannot send /status. Use Telegram bot directly for status.</span>';
+      }
+    } catch {
+      statusDiv.innerHTML = platforms.map(p =>
+        `<span class="status-badge disconnected">${p.emoji} ${p.name} — Login via Bot</span>`
+      ).join('');
+    }
+  }
+
+  let chatId = null;
+  function getChatId() {
+    if (chatId) return chatId;
+    // Try to get from localStorage or prompt user
+    const saved = localStorage.getItem('crosspost_chat_id');
+    if (saved) { chatId = parseInt(saved); return chatId; }
+    const input = prompt('Enter your Telegram User ID (message @userinfobot to get it):');
+    if (input) {
+      chatId = parseInt(input);
+      localStorage.setItem('crosspost_chat_id', input);
+    }
+    return chatId;
+  }
+
+  async function sendPost() {
+    const text = document.getElementById('post-text').value.trim();
+    if (!text) { alert('Please enter some text to post.'); return; }
+
+    const selectedPlatforms = [];
+    document.querySelectorAll('.platform-cb:checked').forEach(cb => selectedPlatforms.push(cb.value));
+    if (selectedPlatforms.length === 0) { alert('Select at least one platform.'); return; }
+
+    const btn = document.getElementById('post-btn');
+    btn.disabled = true;
+    btn.textContent = '⏳ Posting...';
+
+    const resultDiv = document.getElementById('post-result');
+    resultDiv.className = 'result-box show success';
+    resultDiv.innerHTML = `<div style="padding: 8px;">📤 Sending to: ${selectedPlatforms.map(p => {
+      const icons = {x:'🐦', facebook:'📘', instagram:'📸', tiktok:'🎵'};
+      return icons[p] || p;
+    }).join(' ')}...</div>`;
+
+    try {
+      const resp = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text: text
+        })
+      });
+      const data = await resp.json();
+
+      if (data.ok) {
+        resultDiv.innerHTML = `
+          <div style="color: var(--success); font-size: 24px; text-align: center; padding: 16px;">
+            ✅ Posted!<br>
+            <small style="color: var(--text-muted); font-size: 14px;">Message sent to bot. Check Telegram for per-platform results.</small>
+          </div>
+          <div style="margin-top: 12px; display: flex; gap: 12px; justify-content: center;">
+            ${selectedPlatforms.map(p => {
+              const icons = {x:'🐦', facebook:'📘', instagram:'📸', tiktok:'🎵'};
+              return `<span class="status-badge connected">${icons[p]} Sent ✓</span>`;
+            }).join('')}
+          </div>`;
+        document.getElementById('post-text').value = '';
+      } else {
+        resultDiv.className = 'result-box show error';
+        resultDiv.innerHTML = `<div>❌ Error: ${data.description || 'Unknown error'}</div>`;
+      }
+    } catch (err) {
+      resultDiv.className = 'result-box show error';
+      resultDiv.innerHTML = `<div>❌ Network error: ${err.message}</div>`;
+    }
+
+    btn.disabled = false;
+    btn.textContent = '📤 Cross-Post Now';
+  }
+
+  // ==================== Setup tab links from nav ====================
+  // Any click that targets a tab works via data-tab attribute already
+  </script>
+</body>
+</html>

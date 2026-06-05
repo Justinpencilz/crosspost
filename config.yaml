@@ -1,0 +1,68 @@
+# =============================================================================
+# CrossPost Telegram Bot — Configuration
+# =============================================================================
+# Copy this to ~/.crosspost-bot.yaml or pass via --config
+# =============================================================================
+
+bot:
+  # Get this from @BotFather on Telegram
+  token: ""  # REQUIRED
+
+  # Who can use this bot (Telegram user IDs). Empty = anyone
+  allowed_users: []
+
+# =============================================================================
+# Platform OAuth Credentials
+# Register apps at each platform's developer portal to get these
+# =============================================================================
+
+x:
+  enabled: true
+  client_id: ""
+  client_secret: ""
+
+facebook:
+  enabled: true
+  app_id: ""
+  app_secret: ""
+
+instagram:
+  # Shares Facebook app. Just enable it.
+  enabled: true
+
+tiktok:
+  enabled: true
+  client_key: ""
+  client_secret: ""
+
+# =============================================================================
+# OAuth Callback Server (optional)
+# If you run the callback server, register these URIs with each platform:
+#   http://localhost:8765/callback/x
+#   http://localhost:8765/callback/facebook
+#   http://localhost:8765/callback/tiktok
+# If not running, paste the failed redirect URL back to the bot.
+# =============================================================================
+
+callback_server:
+  enabled: false
+  host: "0.0.0.0"
+  port: 8765
+
+# =============================================================================
+# Database
+# =============================================================================
+
+database:
+  path: "~/.crosspost-bot.db"
+
+# =============================================================================
+# Posting Defaults
+# =============================================================================
+
+posting:
+  default_platforms:
+    - x
+    - facebook
+    - instagram
+    - tiktok
